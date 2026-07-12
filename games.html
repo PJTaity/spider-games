@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Roblox Games | Spider Games</title>
+    <meta name="description" content="Browse every Roblox game built by the Spider Games studio — live titles, betas, and games in development.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div class="liquid-bg-wrapper">
+        <div class="liquid-blur-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="games.html" class="active">Our Roblox Games</a>
+            <a href="scripts.html">Scripts</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="nav-right">
+            <button class="status-toggle" id="statusToggle">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Network: Online</span>
+            </button>
+            <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-icon-only" title="Join Discord"><i class="fa-brands fa-discord"></i></a>
+            <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="badge"><i class="fa-solid fa-gamepad"></i> Studio Portfolio</div>
+        <h1>Our <span class="text-gradient">Roblox Games</span></h1>
+        <p>Every title on this page was designed, scripted, and shipped by Spider Games members. Filter by status and jump straight to Roblox to play.</p>
+    </section>
+
+    <section class="hub-section" style="padding-top: 0;">
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="all"><i class="fa-solid fa-layer-group"></i> All Games</button>
+            <button class="tab-btn" data-tab="live"><i class="fa-solid fa-signal"></i> Live</button>
+            <button class="tab-btn" data-tab="beta"><i class="fa-solid fa-flask"></i> Beta</button>
+            <button class="tab-btn" data-tab="dev"><i class="fa-solid fa-hammer"></i> In Development</button>
+        </div>
+    </section>
+
+    <div class="games-grid">
+
+        <div class="game-card g1" data-category="live">
+            <div class="game-thumb"><i class="fa-solid fa-dungeon"></i><span class="game-status live">Live</span></div>
+            <div class="game-body">
+                <h3>Fracture Point</h3>
+                <p>A fast-paced PvP arena shooter with destructible cover, a rotating weapon pool, and ranked seasons.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>2.1k plays</span><span><i class="fa-solid fa-star"></i>4.6</span></div>
+                <a href="#" class="btn btn-primary btn-sm btn-block">Play on Roblox</a>
+            </div>
+        </div>
+
+        <div class="game-card g2" data-category="beta">
+            <div class="game-thumb"><i class="fa-solid fa-city"></i><span class="game-status beta">Beta</span></div>
+            <div class="game-body">
+                <h3>Neon Transit</h3>
+                <p>An open-world roleplay city with a custom bus and metro simulation system built from scratch.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>640 plays</span><span><i class="fa-solid fa-star"></i>4.2</span></div>
+                <a href="#" class="btn btn-primary btn-sm btn-block">Play on Roblox</a>
+            </div>
+        </div>
+
+        <div class="game-card g3" data-category="dev">
+            <div class="game-thumb"><i class="fa-solid fa-mountain-sun"></i><span class="game-status dev">In Dev</span></div>
+            <div class="game-body">
+                <h3>Ridgeline Survival</h3>
+                <p>Co-op survival across a procedurally generated mountain range with base building and weather.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>Coming soon</span><span><i class="fa-solid fa-star"></i>—</span></div>
+                <a href="#" class="btn btn-secondary btn-sm btn-block">Wishlist Not Available</a>
+            </div>
+        </div>
+
+        <div class="game-card g4" data-category="live">
+            <div class="game-thumb"><i class="fa-solid fa-wand-magic-sparkles"></i><span class="game-status live">Live</span></div>
+            <div class="game-body">
+                <h3>Spellbound Tower</h3>
+                <p>A roguelike tower-climb with randomized spell loadouts and a new floor layout every run.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>3.4k plays</span><span><i class="fa-solid fa-star"></i>4.7</span></div>
+                <a href="#" class="btn btn-primary btn-sm btn-block">Play on Roblox</a>
+            </div>
+        </div>
+
+        <div class="game-card g5" data-category="dev">
+            <div class="game-thumb"><i class="fa-solid fa-truck-monster"></i><span class="game-status dev">In Dev</span></div>
+            <div class="game-body">
+                <h3>Scrapyard Derby</h3>
+                <p>Build a car out of junkyard parts, then smash it into other players' builds in a demolition arena.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>Coming soon</span><span><i class="fa-solid fa-star"></i>—</span></div>
+                <a href="#" class="btn btn-secondary btn-sm btn-block">Wishlist Not Available</a>
+            </div>
+        </div>
+
+        <div class="game-card g6" data-category="beta">
+            <div class="game-thumb"><i class="fa-solid fa-fish"></i><span class="game-status beta">Beta</span></div>
+            <div class="game-body">
+                <h3>Tidefall Harbor</h3>
+                <p>A relaxed fishing and trading sim with a full day/night economy and player-owned docks.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>1.2k plays</span><span><i class="fa-solid fa-star"></i>4.4</span></div>
+                <a href="#" class="btn btn-primary btn-sm btn-block">Play on Roblox</a>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="cta-band">
+        <h2>Want to help build the next one?</h2>
+        <p>We're always looking for scripters, builders, and UI artists to join active game projects.</p>
+        <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Apply on Discord</a>
+    </section>
+
+    <button class="scroll-top-btn" id="scrollTop" title="Scroll back up">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom:14px;"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+                <p>A Roblox Studio community for scripters, UI artists, and builders. Original games, original scripts, real teaching.</p>
+                <div class="footer-social">
+                    <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Our Roblox Games</a></li>
+                    <li><a href="scripts.html">Scripts</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <ul>
+                    <li><a href="https://discord.gg/Fn7PmDTwgK" target="_blank">Discord Server</a></li>
+                    <li><a href="about.html#team">Meet the Team</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="scripts.html">Script Library</a></li>
+                    <li><a href="scripts.html">Tutorials</a></li>
+                    <li><a href="about.html#changelog">Changelog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Spider Games. Built for creators, not affiliated with Roblox Corporation.</p>
+            <div class="legal-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

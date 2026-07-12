@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Spider Games</title>
+    <meta name="description" content="Meet the Spider Games team, see how the studio has grown, and get answers to common questions.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div class="liquid-bg-wrapper">
+        <div class="liquid-blur-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="games.html">Our Roblox Games</a>
+            <a href="scripts.html">Scripts</a>
+            <a href="about.html" class="active">About</a>
+        </nav>
+        <div class="nav-right">
+            <button class="status-toggle" id="statusToggle">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Network: Online</span>
+            </button>
+            <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-icon-only" title="Join Discord"><i class="fa-brands fa-discord"></i></a>
+            <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="badge"><i class="fa-solid fa-spider"></i> Our Story</div>
+        <h1>About <span class="text-gradient">Spider Games</span></h1>
+        <p>What started as a handful of scripters trading tips in a group chat is now a full studio: original games, an open script library, and a community that teaches as much as it ships.</p>
+    </section>
+
+    <section class="section-head" id="team">
+        <span class="eyebrow">The People</span>
+        <h2>Meet the team</h2>
+        <p>A small core team keeps the studio running, backed by an active pool of community contributors.</p>
+    </section>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar">KV</div>
+            <h4>kiv_dev</h4>
+            <span class="role">Founder &amp; Lead Scripter</span>
+            <p class="bio">Started the community in 2024. Focuses on core gameplay systems and server architecture.</p>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">RN</div>
+            <h4>renji.ui</h4>
+            <span class="role">UI / UX Lead</span>
+            <p class="bio">Designs and builds every interface kit in the script library. Obsessed with frosted glass.</p>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">MX</div>
+            <h4>maxbuilds</h4>
+            <span class="role">World Builder</span>
+            <p class="bio">Leads environment art across all live titles. Previously worked on two front-page games.</p>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">SL</div>
+            <h4>slate</h4>
+            <span class="role">Community Manager</span>
+            <p class="bio">Runs the Discord, onboarding, and the weekly scripting Q&amp;A sessions.</p>
+        </div>
+    </div>
+
+    <section class="section-head" id="changelog">
+        <span class="eyebrow">Progress</span>
+        <h2>How we got here</h2>
+    </section>
+
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="version">2026</span>
+                <h4>Studio site relaunch</h4>
+                <p>Rebuilt as a full multi-page site with a public script library and game portfolio.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="version">Late 2025</span>
+                <h4>Fracture Point &amp; Spellbound Tower launch</h4>
+                <p>Our first two titles crossed 2,000 combined plays within a month of release.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="version">Mid 2025</span>
+                <h4>Script library goes public</h4>
+                <p>Opened up the internal module library for anyone in the Discord to use freely.</p>
+            </div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="version">2024</span>
+                <h4>Community founded</h4>
+                <p>Started as a small Discord for a handful of scripters trading tips and feedback.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-head" id="faq">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently asked</h2>
+    </section>
+
+    <div class="faq-section">
+        <div class="faq-item">
+            <div class="faq-q">Is Spider Games affiliated with Roblox Corporation? <i class="fa-solid fa-plus"></i></div>
+            <div class="faq-a"><p>No. We're an independent community of players and developers. Roblox is a trademark of Roblox Corporation.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Are the scripts in the library free to use? <i class="fa-solid fa-plus"></i></div>
+            <div class="faq-a"><p>Yes. Everything in the script library is original work released for free use in your own projects, with credit appreciated but not required.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">How do I join a development team? <i class="fa-solid fa-plus"></i></div>
+            <div class="faq-a"><p>Head to the Discord and check the #dev-partners channel, or apply directly when a project posts an open role.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Do you accept community script submissions? <i class="fa-solid fa-plus"></i></div>
+            <div class="faq-a"><p>Yes — post your module in #script-submissions and the team will review it for the public library.</p></div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-q">Is there a cost to join the community? <i class="fa-solid fa-plus"></i></div>
+            <div class="faq-a"><p>No, membership is completely free. There are no paid tiers or premium roles.</p></div>
+        </div>
+    </div>
+
+    <section class="cta-band">
+        <h2>Ready to say hi?</h2>
+        <p>The Discord is where all the real activity happens — games, scripts, and everything in between.</p>
+        <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Join the Server</a>
+    </section>
+
+    <button class="scroll-top-btn" id="scrollTop" title="Scroll back up">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom:14px;"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+                <p>A Roblox Studio community for scripters, UI artists, and builders. Original games, original scripts, real teaching.</p>
+                <div class="footer-social">
+                    <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Our Roblox Games</a></li>
+                    <li><a href="scripts.html">Scripts</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <ul>
+                    <li><a href="https://discord.gg/Fn7PmDTwgK" target="_blank">Discord Server</a></li>
+                    <li><a href="about.html#team">Meet the Team</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="scripts.html">Script Library</a></li>
+                    <li><a href="scripts.html">Tutorials</a></li>
+                    <li><a href="about.html#changelog">Changelog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Spider Games. Built for creators, not affiliated with Roblox Corporation.</p>
+            <div class="legal-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

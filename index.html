@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider Games | Roblox Studio Community</title>
+    <meta name="description" content="Spider Games is a Roblox Studio community building original games, sharing Luau scripts, and teaching scripters to level up.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div class="liquid-bg-wrapper">
+        <div class="liquid-blur-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+        <nav class="main-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="games.html">Our Roblox Games</a>
+            <a href="scripts.html">Scripts</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="nav-right">
+            <button class="status-toggle" id="statusToggle">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Network: Online</span>
+            </button>
+            <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-icon-only" title="Join Discord"><i class="fa-brands fa-discord"></i></a>
+            <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge"><i class="fa-solid fa-users"></i> 30+ Active Members</div>
+            <h1>The Ultimate <span class="text-gradient">Roblox Studio</span> Community</h1>
+            <p>Spider Games is a thriving ecosystem of scripters, UI artists, and builders — making original games, sharing Luau resources, and learning together.</p>
+
+            <div class="hero-buttons">
+                <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-discord">
+                    <i class="fa-brands fa-discord"></i> Join Server Hub
+                </a>
+                <a href="games.html" class="btn btn-secondary">Browse Our Games</a>
+                <button class="btn btn-icon-only" id="openChangelog" title="View Hub Version Logs">
+                    <i class="fa-solid fa-terminal"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-ticker">
+        <div class="stat-node">
+            <h4 data-countup="1482">0</h4>
+            <p>Resource Downloads</p>
+        </div>
+        <div class="stat-node">
+            <h4 data-countup="8">0</h4>
+            <p>Games Published</p>
+        </div>
+        <div class="stat-node">
+            <h4 data-countup="34">0</h4>
+            <p>Active Members</p>
+        </div>
+        <div class="stat-node">
+            <h4><span data-countup="99" data-suffix=".9%">0</span></h4>
+            <p>Uptime Verification</p>
+        </div>
+    </section>
+
+    <section class="code-vault-section">
+        <div class="code-box-wrapper">
+            <div class="code-box-header">
+                <div class="code-title"><span></span> spider_framework_init.luau</div>
+                <button class="copy-btn" data-target="luaCodeBlock">
+                    <i class="fa-solid fa-copy"></i> <span>Copy Code</span>
+                </button>
+            </div>
+            <div class="code-body">
+                <pre><code id="luaCodeBlock">local SpiderFramework = {}
+SpiderFramework.__index = SpiderFramework
+
+function SpiderFramework.new(clientName: string)
+    local self = setmetatable({}, SpiderFramework)
+    self.Client = clientName
+    self.ActiveModules = {}
+    return self
+end
+
+function SpiderFramework:Boot()
+    print("[SPIDER]: Initializing core services for " .. tostring(self.Client))
+    -- Core initialization runs here
+end
+
+return SpiderFramework</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-head">
+        <span class="eyebrow">What We Do</span>
+        <h2>One community, three focuses</h2>
+        <p>Whether you're here to play, to learn, or to build — there's a lane for you.</p>
+    </section>
+
+    <section class="hub-section" id="hub">
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="all"><i class="fa-solid fa-layer-group"></i> All</button>
+            <button class="tab-btn" data-tab="dev"><i class="fa-solid fa-code"></i> Development</button>
+            <button class="tab-btn" data-tab="community"><i class="fa-solid fa-hands-holding-circle"></i> Community</button>
+        </div>
+
+        <div class="tab-pane active" id="allPane">
+            <div class="card" data-category="dev">
+                <div class="card-icon"><i class="fa-solid fa-cubes"></i></div>
+                <h3>Game Development</h3>
+                <p>Form development squads with talented scripters to build custom mechanics and ship complete games.</p>
+                <a href="games.html" class="card-link">See our games <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card" data-category="dev">
+                <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                <h3>Original Scripts &amp; Modules</h3>
+                <p>Reusable Luau modules — UI kits, data handling, camera effects — built and maintained by the team.</p>
+                <a href="scripts.html" class="card-link">Browse scripts <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card" data-category="dev">
+                <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Luau Studio Tutorials</h3>
+                <p>Learn clean UI programming, optimization tricks, and server-client networking systems from scratch.</p>
+                <a href="scripts.html" class="card-link">Start learning <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card" data-category="community">
+                <div class="card-icon"><i class="fa-solid fa-palette"></i></div>
+                <h3>UI Library Components</h3>
+                <p>Premium dark-mode layouts, custom button nodes, and frosted-glass panel structures for your game.</p>
+                <a href="scripts.html" class="card-link">Fetch components <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card" data-category="community">
+                <div class="card-icon"><i class="fa-solid fa-plug"></i></div>
+                <h3>Studio Workflow Plugins</h3>
+                <p>Custom compilation tooling to speed up file structuring, auto-formatting, and script indexing.</p>
+                <a href="scripts.html" class="card-link">Get plugins <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <div class="card" data-category="community">
+                <div class="card-icon"><i class="fa-solid fa-share-nodes"></i></div>
+                <h3>Community Submissions</h3>
+                <p>Browse showcases, animation configs, and UI templates uploaded by our own group scripters.</p>
+                <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="card-link">View on Discord <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-head">
+        <span class="eyebrow">Featured</span>
+        <h2>Games we're shipping right now</h2>
+        <p>A quick look at what the studio's currently building — full roster on the games page.</p>
+    </section>
+
+    <div class="games-grid" style="padding-bottom: 20px;">
+        <div class="game-card g1">
+            <div class="game-thumb"><i class="fa-solid fa-dungeon"></i><span class="game-status live">Live</span></div>
+            <div class="game-body">
+                <h3>Fracture Point</h3>
+                <p>A fast-paced PvP arena shooter with destructible cover and a rotating weapon pool.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>2.1k plays</span><span><i class="fa-solid fa-star"></i>4.6</span></div>
+                <a href="games.html" class="btn btn-secondary btn-sm btn-block">View Game</a>
+            </div>
+        </div>
+        <div class="game-card g2">
+            <div class="game-thumb"><i class="fa-solid fa-city"></i><span class="game-status beta">Beta</span></div>
+            <div class="game-body">
+                <h3>Neon Transit</h3>
+                <p>An open-world roleplay city with a custom bus and metro simulation system.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>640 plays</span><span><i class="fa-solid fa-star"></i>4.2</span></div>
+                <a href="games.html" class="btn btn-secondary btn-sm btn-block">View Game</a>
+            </div>
+        </div>
+        <div class="game-card g3">
+            <div class="game-thumb"><i class="fa-solid fa-mountain-sun"></i><span class="game-status dev">In Dev</span></div>
+            <div class="game-body">
+                <h3>Ridgeline Survival</h3>
+                <p>Co-op survival across a procedurally generated mountain range with base building.</p>
+                <div class="game-meta"><span><i class="fa-solid fa-users"></i>Coming soon</span><span><i class="fa-solid fa-star"></i>—</span></div>
+                <a href="games.html" class="btn btn-secondary btn-sm btn-block">View Game</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="section-head">
+        <span class="eyebrow">Reviews</span>
+        <h2>What the community says</h2>
+    </section>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="quote">Learned more about module scripts here in a month than I did in a year on my own. The tutorials actually explain the "why."</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">RK</div>
+                <div><strong>rkbuilds</strong><span>Scripter, joined 2025</span></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="quote">Found two teammates for my group project in the dev-partners channel within a day. Solid, active community.</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">LM</div>
+                <div><strong>lumen.dev</strong><span>UI Designer</span></div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="testimonial-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="quote">The UI component library saved me a full weekend of building menus from scratch.</p>
+            <div class="testimonial-user">
+                <div class="testimonial-avatar">TJ</div>
+                <div><strong>tjscripts</strong><span>Solo developer</span></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="cta-band">
+        <h2>Come build with us</h2>
+        <p>Jump into the Discord to grab scripts, join a dev squad, or just hang out with people who script for fun.</p>
+        <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Join the Server</a>
+    </section>
+
+    <section class="survey-section">
+        <div class="survey-card">
+            <h3>Rate the Hub Experience</h3>
+            <p>Click a node configuration below to send an instant interface score telemetry log.</p>
+            <div class="survey-buttons-row">
+                <button class="survey-btn" data-score="excellent"><i class="fa-solid fa-fire"></i> Excellent</button>
+                <button class="survey-btn" data-score="good"><i class="fa-solid fa-thumbs-up"></i> Good</button>
+                <button class="survey-btn" data-score="needs-work"><i class="fa-solid fa-screwdriver-wrench"></i> Needs Work</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="changelogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-terminal" style="color:var(--kiwi-green)"></i> Core System Logs</h2>
+                <button class="close-modal" id="closeChangelog"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <ul class="changelog-list">
+                <li><span>[v2.0.0]</span> Rebuilt the hub as a multi-page site: Home, Games, Scripts, About.</li>
+                <li><span>[v1.7.0]</span> Added original script library with search and accordion previews.</li>
+                <li><span>[v1.6.0]</span> Deployed interactive copy-paste code box architecture.</li>
+                <li><span>[v1.5.0]</span> Added animated blurry fluid background loops.</li>
+                <li><span>[v1.4.2]</span> Added dynamic responsive tab structures.</li>
+                <li><span>[v1.1.0]</span> Deployed custom mouse tracker matrix loop.</li>
+            </ul>
+        </div>
+    </div>
+
+    <button class="scroll-top-btn" id="scrollTop" title="Scroll back up">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom:14px;"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+                <p>A Roblox Studio community for scripters, UI artists, and builders. Original games, original scripts, real teaching.</p>
+                <div class="footer-social">
+                    <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Our Roblox Games</a></li>
+                    <li><a href="scripts.html">Scripts</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <ul>
+                    <li><a href="https://discord.gg/Fn7PmDTwgK" target="_blank">Discord Server</a></li>
+                    <li><a href="about.html#team">Meet the Team</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="scripts.html">Script Library</a></li>
+                    <li><a href="scripts.html">Tutorials</a></li>
+                    <li><a href="about.html#changelog">Changelog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Spider Games. Built for creators, not affiliated with Roblox Corporation.</p>
+            <div class="legal-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

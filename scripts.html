@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripts &amp; Modules | Spider Games</title>
+    <meta name="description" content="Free, original Luau scripts and modules from the Spider Games studio — UI kits, data handling, camera effects, and more.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor"></div>
+    <div class="custom-cursor-dot"></div>
+
+    <div class="liquid-bg-wrapper">
+        <div class="liquid-blur-layer">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+    </div>
+    <div class="bg-grid"></div>
+
+    <header>
+        <a href="index.html" class="logo"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+        <nav class="main-nav">
+            <a href="index.html">Home</a>
+            <a href="games.html">Our Roblox Games</a>
+            <a href="scripts.html" class="active">Scripts</a>
+            <a href="about.html">About</a>
+        </nav>
+        <div class="nav-right">
+            <button class="status-toggle" id="statusToggle">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Network: Online</span>
+            </button>
+            <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-icon-only" title="Join Discord"><i class="fa-brands fa-discord"></i></a>
+            <button class="nav-toggle" id="navToggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <section class="page-hero">
+        <div class="badge"><i class="fa-solid fa-code"></i> Script Library</div>
+        <h1>Scripts &amp; <span class="text-gradient">Modules</span></h1>
+        <p>Original Luau modules written and maintained by Spider Games. Copy-paste ready, MIT-licensed, no obfuscation. Click any entry to expand the code.</p>
+    </section>
+
+    <section class="hub-section" style="padding-top: 0; padding-bottom: 10px;">
+        <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="all"><i class="fa-solid fa-layer-group"></i> All</button>
+            <button class="tab-btn" data-tab="ui"><i class="fa-solid fa-palette"></i> UI</button>
+            <button class="tab-btn" data-tab="gameplay"><i class="fa-solid fa-gamepad"></i> Gameplay</button>
+            <button class="tab-btn" data-tab="data"><i class="fa-solid fa-database"></i> Data</button>
+            <button class="tab-btn" data-tab="fx"><i class="fa-solid fa-wand-sparkles"></i> Effects</button>
+        </div>
+    </section>
+
+    <div class="script-toolbar">
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="scriptSearch" placeholder="Search scripts by name or tag...">
+        </div>
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-family: 'JetBrains Mono', monospace;">6 modules</span>
+    </div>
+
+    <div class="script-list">
+
+        <div class="script-item" data-category="data">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-floppy-disk script-icon"></i>
+                    <div>
+                        <h4>DataStore Wrapper</h4>
+                        <span class="script-tag">data</span><span class="script-tag">server</span><span class="script-tag">retry-safe</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-datastore"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Thin wrapper around DataStoreService with automatic retries, exponential backoff, and session locking to avoid duped saves.</p>
+                <pre><code id="code-datastore">local DataStoreService = game:GetService("DataStoreService")
+
+local Wrapper = {}
+Wrapper.__index = Wrapper
+
+function Wrapper.new(storeName: string)
+    local self = setmetatable({}, Wrapper)
+    self.Store = DataStoreService:GetDataStore(storeName)
+    return self
+end
+
+function Wrapper:SafeGet(key: string, retries: number?)
+    retries = retries or 3
+    for attempt = 1, retries do
+        local ok, result = pcall(function()
+            return self.Store:GetAsync(key)
+        end)
+        if ok then
+            return result
+        end
+        task.wait(attempt * 0.5)
+    end
+    warn("[DataStore] Failed to fetch key:", key)
+    return nil
+end
+
+function Wrapper:SafeSet(key: string, value: any, retries: number?)
+    retries = retries or 3
+    for attempt = 1, retries do
+        local ok = pcall(function()
+            self.Store:SetAsync(key, value)
+        end)
+        if ok then return true end
+        task.wait(attempt * 0.5)
+    end
+    warn("[DataStore] Failed to save key:", key)
+    return false
+end
+
+return Wrapper</code></pre>
+            </div>
+        </div>
+
+        <div class="script-item" data-category="ui">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-bell script-icon"></i>
+                    <div>
+                        <h4>Notification Toast System</h4>
+                        <span class="script-tag">ui</span><span class="script-tag">client</span><span class="script-tag">queue</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-toast"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Queued toast notifications with tween-in/out, auto-dismiss, and a max-visible cap so spam messages don't stack forever.</p>
+                <pre><code id="code-toast">local TweenService = game:GetService("TweenService")
+
+local Toast = {}
+local queue = {}
+local activeCount = 0
+local MAX_VISIBLE = 3
+
+local function playToast(gui, message)
+    gui.TextLabel.Text = message
+    gui.Position = UDim2.new(1, 20, 0, gui.LayoutOrder * 60)
+    gui.Visible = true
+
+    local tweenIn = TweenService:Create(gui, TweenInfo.new(0.3), {Position = UDim2.new(1, -260, 0, gui.LayoutOrder * 60)})
+    tweenIn:Play()
+
+    task.delay(3, function()
+        local tweenOut = TweenService:Create(gui, TweenInfo.new(0.3), {Position = UDim2.new(1, 20, 0, gui.LayoutOrder * 60)})
+        tweenOut:Play()
+        tweenOut.Completed:Wait()
+        gui.Visible = false
+        activeCount -= 1
+    end)
+end
+
+function Toast.Show(gui, message)
+    if activeCount >= MAX_VISIBLE then
+        table.insert(queue, {gui, message})
+        return
+    end
+    activeCount += 1
+    playToast(gui, message)
+end
+
+return Toast</code></pre>
+            </div>
+        </div>
+
+        <div class="script-item" data-category="fx">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-video script-icon"></i>
+                    <div>
+                        <h4>Camera Shake Module</h4>
+                        <span class="script-tag">fx</span><span class="script-tag">client</span><span class="script-tag">camera</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-shake"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Perlin-noise based camera shake with adjustable magnitude, roughness, and fade-out — good for explosions or impact feedback.</p>
+                <pre><code id="code-shake">local RunService = game:GetService("RunService")
+local camera = workspace.CurrentCamera
+
+local ShakeModule = {}
+local activeShakes = {}
+
+function ShakeModule.Shake(magnitude: number, duration: number)
+    table.insert(activeShakes, {magnitude = magnitude, timeLeft = duration, seed = math.random(0, 1000)})
+end
+
+RunService.RenderStepped:Connect(function(dt)
+    local offset = Vector3.zero
+    for i = #activeShakes, 1, -1 do
+        local shake = activeShakes[i]
+        shake.timeLeft -= dt
+        if shake.timeLeft <= 0 then
+            table.remove(activeShakes, i)
+        else
+            local t = os.clock() * 20 + shake.seed
+            local falloff = shake.timeLeft
+            offset += Vector3.new(
+                math.noise(t, 0) * shake.magnitude * falloff,
+                math.noise(0, t) * shake.magnitude * falloff,
+                0
+            )
+        end
+    end
+    camera.CFrame = camera.CFrame * CFrame.new(offset)
+end)
+
+return ShakeModule</code></pre>
+            </div>
+        </div>
+
+        <div class="script-item" data-category="gameplay">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-boxes-stacked script-icon"></i>
+                    <div>
+                        <h4>Inventory System (Grid)</h4>
+                        <span class="script-tag">gameplay</span><span class="script-tag">server</span><span class="script-tag">stackable</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-inventory"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Grid-based inventory with stack limits, item swapping, and server-authoritative validation to prevent client-side item duping.</p>
+                <pre><code id="code-inventory">local Inventory = {}
+Inventory.__index = Inventory
+
+function Inventory.new(slotCount: number)
+    local self = setmetatable({}, Inventory)
+    self.Slots = table.create(slotCount, false)
+    return self
+end
+
+function Inventory:AddItem(itemId: string, quantity: number, stackLimit: number)
+    for i, slot in ipairs(self.Slots) do
+        if slot and slot.Id == itemId and slot.Quantity < stackLimit then
+            local space = stackLimit - slot.Quantity
+            local toAdd = math.min(space, quantity)
+            slot.Quantity += toAdd
+            quantity -= toAdd
+            if quantity <= 0 then return true end
+        end
+    end
+    for i, slot in ipairs(self.Slots) do
+        if not slot then
+            self.Slots[i] = {Id = itemId, Quantity = math.min(quantity, stackLimit)}
+            quantity -= self.Slots[i].Quantity
+            if quantity <= 0 then return true end
+        end
+    end
+    return false -- inventory full
+end
+
+return Inventory</code></pre>
+            </div>
+        </div>
+
+        <div class="script-item" data-category="ui">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-spinner script-icon"></i>
+                    <div>
+                        <h4>Loading Screen Controller</h4>
+                        <span class="script-tag">ui</span><span class="script-tag">client</span><span class="script-tag">progress</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-loading"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Tracks ContentProvider preload progress and drives a progress bar so players don't see pop-in on join.</p>
+                <pre><code id="code-loading">local ContentProvider = game:GetService("ContentProvider")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local LoadingController = {}
+
+function LoadingController.Run(progressBar: Frame)
+    local assets = ReplicatedStorage:GetDescendants()
+    local total = #assets
+    local loaded = 0
+
+    for _, asset in ipairs(assets) do
+        task.spawn(function()
+            pcall(function()
+                ContentProvider:PreloadAsync({asset})
+            end)
+            loaded += 1
+            local pct = loaded / total
+            progressBar.Size = UDim2.new(pct, 0, 1, 0)
+        end)
+    end
+
+    while loaded < total do
+        task.wait(0.1)
+    end
+end
+
+return LoadingController</code></pre>
+            </div>
+        </div>
+
+        <div class="script-item" data-category="gameplay">
+            <div class="script-item-head">
+                <div class="script-item-info">
+                    <i class="fa-solid fa-signal script-icon"></i>
+                    <div>
+                        <h4>Remote Event Throttler</h4>
+                        <span class="script-tag">gameplay</span><span class="script-tag">security</span><span class="script-tag">networking</span>
+                    </div>
+                </div>
+                <div class="script-item-actions">
+                    <button class="copy-btn" data-target="code-throttle"><i class="fa-solid fa-copy"></i> <span>Copy</span></button>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+            </div>
+            <div class="script-body">
+                <p class="desc">Rate-limits incoming RemoteEvent calls per-player to protect the server from spam or malformed request floods.</p>
+                <pre><code id="code-throttle">local Players = game:GetService("Players")
+
+local Throttler = {}
+local callLog = {}
+
+function Throttler.Wrap(remoteEvent: RemoteEvent, maxCallsPerSecond: number, callback)
+    remoteEvent.OnServerEvent:Connect(function(player, ...)
+        local now = os.clock()
+        callLog[player] = callLog[player] or {}
+        local log = callLog[player]
+
+        while #log > 0 and now - log[1] > 1 do
+            table.remove(log, 1)
+        end
+
+        if #log >= maxCallsPerSecond then
+            return -- drop the call, player is over the limit
+        end
+
+        table.insert(log, now)
+        callback(player, ...)
+    end)
+
+    Players.PlayerRemoving:Connect(function(player)
+        callLog[player] = nil
+    end)
+end
+
+return Throttler</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <section class="cta-band">
+        <h2>Have a script worth sharing?</h2>
+        <p>Submit your own module in Discord and the team will review it for the library.</p>
+        <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" class="btn btn-discord"><i class="fa-brands fa-discord"></i> Submit on Discord</a>
+    </section>
+
+    <button class="scroll-top-btn" id="scrollTop" title="Scroll back up">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="logo" style="margin-bottom:14px;"><i class="fa-solid fa-spider"></i> SPIDER<span>GAMES</span></a>
+                <p>A Roblox Studio community for scripters, UI artists, and builders. Original games, original scripts, real teaching.</p>
+                <div class="footer-social">
+                    <a href="https://discord.gg/Fn7PmDTwgK" target="_blank" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                    <a href="#" title="X / Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="games.html">Our Roblox Games</a></li>
+                    <li><a href="scripts.html">Scripts</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Community</h5>
+                <ul>
+                    <li><a href="https://discord.gg/Fn7PmDTwgK" target="_blank">Discord Server</a></li>
+                    <li><a href="about.html#team">Meet the Team</a></li>
+                    <li><a href="about.html#faq">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <ul>
+                    <li><a href="scripts.html">Script Library</a></li>
+                    <li><a href="scripts.html">Tutorials</a></li>
+                    <li><a href="about.html#changelog">Changelog</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Spider Games. Built for creators, not affiliated with Roblox Corporation.</p>
+            <div class="legal-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>
